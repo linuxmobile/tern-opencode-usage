@@ -459,7 +459,7 @@ local function report_parts(): { any }
 			{ label = "Processed tokens", value = tokens(total) },
 			{ label = "Cached input", value = tokens(cached) },
 			{ label = "Uncached input", value = tokens(uncached) },
-			{ label = "Output", value = tokens(output) },
+			{ label = "Output", value = tokens(output + reasoning) },
 			{ label = "Value at list price", value = string.format("$%.2f", value) },
 			{ label = "Cache savings", value = string.format("$%.2f", savings), tone = "success" },
 			{ label = "Cache hit rate", value = string.format("%.1f%%", hit), tone = if hit >= 90 then "success" elseif hit < 50 then "warning" else nil },
@@ -663,9 +663,12 @@ local function report_parts(): { any }
 			local frac = if total > 0 then g.tokens / total else 0
 			local value_text = if not g.priced then "Unpriced" elseif g.free then "Free" else string.format("$%.2f", g.value)
 			local name = g.name or id
+			if g.free and g.priced and not string.match(string.lower(name), "free%)?$") then
+				name ..= " Free"
+			end
 			table.insert(rows, {
 				{ ui.span(tostring(rank), "muted") },
-				{ ui.span(if g.free and g.priced then name .. " Free" else name, "strong"), ui.span("\n" .. sub, "muted") },
+				{ ui.span(name, "strong"), ui.span("\n" .. sub, "muted") },
 				{ meter = { value = frac, tone = "accent" } },
 				value_text,
 				share_text(frac),
