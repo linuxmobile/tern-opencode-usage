@@ -8,6 +8,8 @@ the Rune **Go usage+** plugin (`anak1n-twelf/opencode-rune-usage`) for
 Go windows and the usage report, and **agent-cache-meter**
 (`horizon-loop/agent-cache-meter`) for the cache meter shapes.
 
+![OpenCode usage canvas: cache stats, Go windows, panes, and the usage report](docs/images/usage-canvas.png)
+
 ## What it shows
 
 - **Status segment** (widget bar): `⛁ 4:12 · 97.6% hit` for the focused
