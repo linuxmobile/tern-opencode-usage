@@ -1,0 +1,8 @@
+schema = 1
+id = "opencode-usage"
+name = "OpenCode usage"
+version = "0.1.0"
+description = "Prompt-cache state for every native OpenCode pane, OpenCode Go windows, and a local usage report. Cache facts are published by the tern-opencode companion; Go windows and stats are polled from the local opencode service."
+icon = "gauge"
+host = "host.luau"
+window = "window.luau"

@@ -1,0 +1,32 @@
+tern-opencode-usage
+
+This plugin is an independent community project. It is not affiliated
+with or endorsed by OpenCode / Anomaly Innovations, Stencil (Tern), or
+the projects below. OpenCode is a product of Anomaly Innovations.
+
+## Credits and sources
+
+- anak1n-twelf/opencode-rune-usage ("Go usage+"), MIT License,
+  Copyright (c) 2026 Anak1n (TWELF Tech and Design).
+  The Go-window model (window starts, pace, tightest-window choice),
+  the usage-report arithmetic (token totals, cache hit rate, provider
+  series), and the stats/limits endpoint shapes are ported from this
+  Rune plugin's model code (`model.js`, `limits.js`, `reportmodel.js`,
+  `sessionstats.js`), rewritten in Luau.
+
+- horizon-loop/agent-cache-meter, MIT License,
+  Copyright (c) 2026 Andrei Verdes (HorizonLoop).
+  The cache-meter shapes are adapted from this project: last-request
+  read/write/uncached split, warm/expiring/cold/compacted stages,
+  expiry countdown, per-pane state files, and the Tern window
+  plugin's status segment, tab-title countdown, expiry toast, and
+  all-agents canvas (including its 1 s tick-chain pattern).
+
+- FR-HL/tern-quotadeck (QuotaDeck) — the reference for Tern plugin
+  shape (host poller publishing to kv, window canvas) and the owner
+  of multi-provider quota. This plugin covers OpenCode only and
+  leaves general quota to QuotaDeck.
+
+Full MIT texts are reproduced in LICENSE for this project's own
+copyright; upstream copyright notices above are retained for the
+ported/adapted parts.
